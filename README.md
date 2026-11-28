@@ -60,7 +60,7 @@ Commits, last 90 days.
 - [moonbit-sdks](https://github.com/gaato/moonbit-sdks) — 233 commits (MoonBit)
 - [codecs.mbt](https://github.com/gaato/codecs.mbt) — 188 commits (MoonBit)
 - [pyevp](https://github.com/gaato/pyevp) — 163 commits (Python)
-- [gaato.net](https://github.com/gaato/gaato.net) — 57 commits (TypeScript)
+- [gaato.net](https://github.com/gaato/gaato.net) — 56 commits (TypeScript)
 - [moonrun-js](https://github.com/gaato/moonrun-js) — 55 commits (TypeScript)
 - [requesto.mbt](https://github.com/gaato/requesto.mbt) — 51 commits (MoonBit)
 - [mooncakes-graph](https://github.com/gaato/mooncakes-graph) — 51 commits (MoonBit)
@@ -72,6 +72,6 @@ Commits, last 90 days.
 - 2026-08-30 · [2019–2020年に作った数学の問題](https://gaato.net/articles/math-problems-2019-2020/) (gaato.net)
 - 2026-07-06 · [Ctrlが押しっぱなしになる犯人はマウスだった](https://gaato.net/articles/stuck-ctrl-was-the-mouse/) (gaato.net)
 
-Updated 2026-11-28
+Updated 2026-11-29
 
 <!-- activity:end -->
