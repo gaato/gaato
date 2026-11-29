@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-11-29",
+  "generated_on": "2026-11-30",
   "repo_days": 90,
   "upstream_days": 365,
   "repos": [
@@ -11,7 +11,7 @@
     },
     {
       "name": "gaato/discord.mbt",
-      "commits": 431,
+      "commits": 425,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -34,12 +34,6 @@
       "color": "#3572A5"
     },
     {
-      "name": "gaato/gaato.net",
-      "commits": 56,
-      "language": "TypeScript",
-      "color": "#3178c6"
-    },
-    {
       "name": "gaato/moonrun-js",
       "commits": 55,
       "language": "TypeScript",
@@ -56,6 +50,12 @@
       "commits": 51,
       "language": "MoonBit",
       "color": "#b92381"
+    },
+    {
+      "name": "gaato/gaato.net",
+      "commits": 50,
+      "language": "TypeScript",
+      "color": "#3178c6"
     },
     {
       "name": "gaato/nekosama",
