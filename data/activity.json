@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-11-30",
+  "generated_on": "2026-12-01",
   "repo_days": 90,
   "upstream_days": 365,
   "repos": [
@@ -53,7 +53,7 @@
     },
     {
       "name": "gaato/gaato.net",
-      "commits": 50,
+      "commits": 47,
       "language": "TypeScript",
       "color": "#3178c6"
     },
