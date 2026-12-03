@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-03",
+  "generated_on": "2026-12-04",
   "repo_days": 90,
   "upstream_days": 365,
   "repos": [
@@ -65,6 +65,16 @@
     }
   ],
   "upstream": [
+    {
+      "owner": "openSUSE",
+      "repo": "connect2",
+      "number": 3,
+      "reference": "openSUSE/connect2#3",
+      "title": "Move the summary out of the sticky panel",
+      "url": "https://github.com/openSUSE/connect2/pull/3",
+      "merged": false,
+      "date": "2026-12-03"
+    },
     {
       "owner": "moonbitlang",
       "repo": "core",

@@ -20,6 +20,7 @@
 
 PRs, merge requests and Gerrit changes created in the last 365 days, currently 🟣 merged or 🟢 open.
 
+- 🟢 2026-12-03 · [openSUSE/connect2#3](https://github.com/openSUSE/connect2/pull/3) — Move the summary out of the sticky panel
 - 🟣 2026-11-13 · [moonbitlang/core#4840](https://github.com/moonbitlang/core/pull/4840) — fix(archive/zip): read classic archives with exactly 65535 entries
 - 🟣 2026-11-13 · [moonbitlang/core#4839](https://github.com/moonbitlang/core/pull/4839) — fix(builtin): fall back to Math.random when the JS hash seed is refused
 - 🟣 2026-11-12 · [moonbitlang/core#4835](https://github.com/moonbitlang/core/pull/4835) — fix(async/tls): raise the transport error instead of spinning on WANT\_WRITE
@@ -39,8 +40,7 @@ PRs, merge requests and Gerrit changes created in the last 365 days, currently �
 - 🟣 2026-09-06 · [repology/repology-rules#1235](https://github.com/repology/repology-rules/pull/1235) — karukan: merge
 - 🟢 2026-09-06 · [togatoga/karukan#118](https://github.com/togatoga/karukan/pull/118) — docs: パッケージからのインストール手順を追加（openSUSE / AUR / FreeBSD）
 - 🟣 2026-08-29 · [openSUSE/opi#223](https://github.com/openSUSE/opi/pull/223) — Add ChatGPT desktop app plugin
-- 🟣 2026-08-27 · [moonbitlang/async#579](https://github.com/moonbitlang/async/pull/579) — Handle pre-aborted signals in Promise::from\_async
-- …and 7 more
+- …and 8 more
 
 ### Packaging
 
@@ -72,6 +72,6 @@ Commits, last 90 days.
 - 2026-08-30 · [2019–2020年に作った数学の問題](https://gaato.net/articles/math-problems-2019-2020/) (gaato.net)
 - 2026-07-06 · [Ctrlが押しっぱなしになる犯人はマウスだった](https://gaato.net/articles/stuck-ctrl-was-the-mouse/) (gaato.net)
 
-Updated 2026-12-03
+Updated 2026-12-04
 
 <!-- activity:end -->
