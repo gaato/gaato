@@ -20,7 +20,7 @@
 
 PRs, merge requests and Gerrit changes created in the last 365 days, currently 🟣 merged or 🟢 open.
 
-- 🟢 2026-12-03 · [openSUSE/connect2#3](https://github.com/openSUSE/connect2/pull/3) — Move the summary out of the sticky panel
+- 🟣 2026-12-03 · [openSUSE/connect2#3](https://github.com/openSUSE/connect2/pull/3) — Move the summary out of the sticky panel
 - 🟣 2026-11-13 · [moonbitlang/core#4840](https://github.com/moonbitlang/core/pull/4840) — fix(archive/zip): read classic archives with exactly 65535 entries
 - 🟣 2026-11-13 · [moonbitlang/core#4839](https://github.com/moonbitlang/core/pull/4839) — fix(builtin): fall back to Math.random when the JS hash seed is refused
 - 🟣 2026-11-12 · [moonbitlang/core#4835](https://github.com/moonbitlang/core/pull/4835) — fix(async/tls): raise the transport error instead of spinning on WANT\_WRITE
@@ -72,6 +72,6 @@ Commits, last 90 days.
 - 2026-08-30 · [2019–2020年に作った数学の問題](https://gaato.net/articles/math-problems-2019-2020/) (gaato.net)
 - 2026-07-06 · [Ctrlが押しっぱなしになる犯人はマウスだった](https://gaato.net/articles/stuck-ctrl-was-the-mouse/) (gaato.net)
 
-Updated 2026-12-04
+Updated 2026-12-05
 
 <!-- activity:end -->

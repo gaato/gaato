@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-04",
+  "generated_on": "2026-12-05",
   "repo_days": 90,
   "upstream_days": 365,
   "repos": [
@@ -72,7 +72,7 @@
       "reference": "openSUSE/connect2#3",
       "title": "Move the summary out of the sticky panel",
       "url": "https://github.com/openSUSE/connect2/pull/3",
-      "merged": false,
+      "merged": true,
       "date": "2026-12-03"
     },
     {
