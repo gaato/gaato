@@ -67,6 +67,98 @@ fn short_name(name : String, login~ : String) -> String {
 }
 
 ///|
+/// The upstream PRs sent to one project, newest first. Grouping them keeps a
+/// project that takes many PRs to one heading instead of repeating its name on
+/// every line.
+priv struct UpstreamProject {
+  name : String
+  /// The project's page on its forge, or none when the PR URL has a shape
+  /// this renderer does not know.
+  url : String?
+  prs : Array[UpstreamPullRequest]
+}
+
+///|
+/// Splits a forge reference at its last `#`, `!` or `~` into the project
+/// (`owner/repo`) and the marked number (`#1`), as every forge writes it in
+/// `UpstreamPullRequest::reference`. A reference without a marker is kept
+/// whole on both sides.
+fn split_reference(reference : String) -> (String, String) {
+  let mut at = -1
+  for marker in ["#", "!", "~"] {
+    if reference.rev_find(marker) is Some(i) && i > at {
+      at = i
+    }
+  }
+  if at <= 0 {
+    (reference, reference)
+  } else {
+    (reference[:at].to_owned(), reference[at:].to_owned())
+  }
+}
+
+///|
+/// The project page for a PR URL: the repository on GitHub and GitLab, and the
+/// project's changes on Gerrit, which has no repository page of its own.
+fn project_url(url : String, project : String) -> String? {
+  if url.rev_find("/pull/") is Some(i) {
+    Some(url[:i].to_owned())
+  } else if url.rev_find("/-/merge_requests/") is Some(i) {
+    Some(url[:i].to_owned())
+  } else if url.contains("/+/") && url.find("/c/") is Some(i) {
+    Some("\{url[:i]}/q/project:\{project}")
+  } else {
+    None
+  }
+}
+
+///|
+/// Groups upstream PRs by project, keeping their order: projects appear in
+/// the order of their newest PR when `prs` is newest first. The key includes
+/// the project URL, so the same path on two forges stays two projects.
+fn group_upstream(prs : Array[UpstreamPullRequest]) -> Array[UpstreamProject] {
+  let index : Map[String, Int32] = Map([])
+  let projects : Array[UpstreamProject] = []
+  for pr in prs {
+    let (name, _) = split_reference(pr.reference)
+    let url = project_url(pr.url, name)
+    let key = match url {
+      Some(url) => url
+      None => name
+    }
+    match index.get(key) {
+      Some(i) => projects[i].prs.push(pr)
+      None => {
+        index.set(key, projects.length())
+        projects.push({ name, url, prs: [pr], })
+      }
+    }
+  }
+  projects
+}
+
+///|
+/// A project heading followed by one nested line per PR.
+fn render_upstream_projects(
+  sb : StringBuilder,
+  projects : ArrayView[UpstreamProject],
+) -> Unit {
+  for project in projects {
+    let heading = match project.url {
+      Some(url) => markdown_link(project.name, url)
+      None => markdown_text(project.name)
+    }
+    sb <+ "- \{heading}\n"
+    for pr in project.prs {
+      let state = if pr.merged { merged_marker } else { open_marker }
+      let (_, number) = split_reference(pr.reference)
+      sb <+
+        "  - \{state} \{markdown_text(pr.date)} · \{markdown_link(number, pr.url)} — \{markdown_text(pr.title)}\n"
+    }
+  }
+}
+
+///|
 /// The submit requests for one package, oldest first: the order an update
 /// moves through a devel project into openSUSE:Factory.
 priv struct PackageSubmissions {
@@ -155,9 +247,11 @@ fn render_package(sb : StringBuilder, group : PackageSubmissions) -> Unit {
 
 ///|
 /// Renders the recent activity section as Markdown for the profile README.
-/// `max_upstream` and `max_packages` cap the pull request and package lists;
-/// the rest is summarised in one trailing line, so the saved JSON can hold more
-/// than the README shows.
+/// `max_upstream` caps the upstream PRs shown up front, cut at whole projects
+/// so no project is split; the rest stay reachable in a collapsed block.
+/// `max_packages` caps the package list, and the rest is summarised in one
+/// trailing line. Either way the saved JSON can hold more than the README
+/// shows.
 pub fn render_markdown(
   activity : Activity,
   login~ : String,
@@ -172,15 +266,24 @@ pub fn render_markdown(
   if activity.upstream.length() == 0 {
     sb <+ "- Nothing yet.\n"
   }
-  let shown = activity.upstream[:activity.upstream.length().min(max_upstream)]
-  for pr in shown {
-    let state = if pr.merged { merged_marker } else { open_marker }
-    sb <+
-      "- \{state} \{markdown_text(pr.date)} · \{markdown_link(pr.reference, pr.url)} — \{markdown_text(pr.title)}\n"
+  let projects = group_upstream(activity.upstream)
+  // The first project is shown even when it alone exceeds the cap, so the
+  // section never opens with nothing but a collapsed block.
+  let mut shown = 0
+  let mut split = 0
+  while split < projects.length() &&
+        (split == 0 || shown + projects[split].prs.length() <= max_upstream) {
+    shown = shown + projects[split].prs.length()
+    split = split + 1
   }
-  let hidden = activity.upstream.length() - shown.length()
+  render_upstream_projects(sb, projects[:split])
+  let hidden = activity.upstream.length() - shown
   if hidden > 0 {
-    sb <+ "- …and \{hidden} more\n"
+    // Blank lines around the list make GitHub parse it as Markdown inside the
+    // HTML block, so the usual escaping still applies to it.
+    sb <+ "\n<details><summary>…and \{hidden} more</summary>\n\n"
+    render_upstream_projects(sb, projects[split:])
+    sb <+ "\n</details>\n"
   }
   // Only listed advisories are fetched, so an empty list means none are
   // configured yet and the heading would say nothing.
@@ -213,16 +316,20 @@ pub fn render_markdown(
   }
   sb <+ "\n### Working on\n\n"
   sb <+ "Commits, last \{activity.repo_days} days.\n\n"
+  // One run of `name count` pairs: the description above already says the
+  // counts are commits, and a line per repository made the section the
+  // longest on the page for the least information.
   if activity.repos.length() == 0 {
-    sb <+ "- Nothing yet.\n"
+    sb <+ "Nothing yet.\n"
   }
-  for repo in activity.repos {
-    let unit = if repo.commits == 1 { "commit" } else { "commits" }
-    sb <+
-      "- \{github_link(short_name(repo.name, login~), repo.name)} — \{repo.commits} \{unit}"
-    if repo.language != "" {
-      sb <+ " (\{markdown_text(repo.language)})"
+  for i, repo in activity.repos {
+    if i > 0 {
+      sb <+ " · "
     }
+    sb <+
+      "\{github_link(short_name(repo.name, login~), repo.name)} \{repo.commits}"
+  }
+  if activity.repos.length() > 0 {
     sb <+ "\n"
   }
   sb <+ "\n### Writing\n\n"
@@ -237,7 +344,9 @@ pub fn render_markdown(
     }
     sb <+ "\n"
   }
-  sb <+ "\nUpdated \{markdown_text(activity.generated_on)}\n"
+  // `<sub>` is inline HTML inside a paragraph, so Markdown escaping still
+  // applies to its content.
+  sb <+ "\n<sub>Updated \{markdown_text(activity.generated_on)}</sub>\n"
   sb.to_string()
 }
 

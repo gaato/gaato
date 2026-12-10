@@ -354,12 +354,12 @@ test "render Markdown activity and preserve README outside its markers" {
   assert_true(updated.has_suffix("<!-- activity:end -->\n\nFooter\n"))
   assert_true(
     updated.contains(
-      "[discord.mbt](https://github.com/gaato/discord.mbt) — 247 commits (MoonBit)",
+      "Commits, last 90 days.\n\n[discord.mbt](https://github.com/gaato/discord.mbt) 247 · [cordnim](https://github.com/gaato/cordnim) 34\n",
     ),
   )
   assert_true(
     updated.contains(
-      "- 🟢 2026-09-22 · [moonbitlang/async#12](https://github.com/moonbitlang/async/pull/12) — Add a timeout to the poller",
+      "- [moonbitlang/async](https://github.com/moonbitlang/async)\n  - 🟢 2026-09-22 · [#12](https://github.com/moonbitlang/async/pull/12) — Add a timeout to the poller\n",
     ),
   )
   assert_true(
@@ -367,7 +367,7 @@ test "render Markdown activity and preserve README outside its markers" {
       "[Ctrl & the \\[mouse\\] \\<2\\> next](https://gaato.net/articles/stuck-ctrl/\\(test\\)?a=1&b=2)",
     ),
   )
-  assert_true(updated.contains("Updated 2026-09-22\n"))
+  assert_true(updated.contains("<sub>Updated 2026-09-22</sub>\n"))
   assert_false(updated.contains("generated with MoonBit"))
   assert_false(updated.contains("\nold\n"))
   inspect(
@@ -422,38 +422,118 @@ test "each upstream PR renders with its state" {
   )
   assert_true(
     markdown.contains(
-      "- 🟣 2026-09-22 · [openSUSE/opi#1](https://github.com/openSUSE/opi/pull/1) — PR 1",
-    ),
-  )
-  assert_true(
-    markdown.contains(
-      "- 🟢 2026-09-21 · [openSUSE/opi#2](https://github.com/openSUSE/opi/pull/2) — PR 2",
+      "- [openSUSE/opi](https://github.com/openSUSE/opi)\n  - 🟣 2026-09-22 · [#1](https://github.com/openSUSE/opi/pull/1) — PR 1\n  - 🟢 2026-09-21 · [#2](https://github.com/openSUSE/opi/pull/2) — PR 2\n",
     ),
   )
   assert_false(markdown.contains("more"))
 }
 
 ///|
-test "upstream PRs beyond max_upstream are summarised, not dropped" {
+test "upstream PRs beyond max_upstream are collapsed, not dropped" {
+  // 22 PRs over three projects, newest first: opi has 15, then connect2 5,
+  // then sdbootutil 2. The cap of 20 fits opi and connect2 exactly.
   let prs = []
   for i in 1..<=22 {
-    prs.push(upstream_pr(i))
+    let repo = if i <= 15 {
+      "opi"
+    } else if i <= 20 {
+      "connect2"
+    } else {
+      "sdbootutil"
+    }
+    prs.push({
+      ..upstream_pr(i),
+      repo,
+      url: "https://github.com/openSUSE/\{repo}/pull/\{i}",
+      reference: "openSUSE/\{repo}#\{i}",
+    })
   }
   let activity = upstream_activity(prs)
   let markdown = @activity.render_markdown(activity, login="gaato")
-  assert_true(markdown.contains("/pull/20)"))
-  assert_false(markdown.contains("/pull/21)"))
-  assert_true(markdown.contains("- …and 2 more\n"))
-  // The saved activity still holds every PR, so the cap can change without
-  // fetching again.
   assert_true(
-    @activity.render_markdown(activity, login="gaato", max_upstream=22).contains(
-      "/pull/22)",
+    markdown.contains(
+      "  - 🟣 2026-09-22 · [#20](https://github.com/openSUSE/connect2/pull/20) — PR 20\n\n<details><summary>…and 2 more</summary>\n\n- [openSUSE/sdbootutil](https://github.com/openSUSE/sdbootutil)\n  - 🟣 2026-09-22 · [#21](https://github.com/openSUSE/sdbootutil/pull/21) — PR 21\n  - 🟣 2026-09-22 · [#22](https://github.com/openSUSE/sdbootutil/pull/22) — PR 22\n\n</details>\n\n### Packaging",
     ),
   )
-  assert_false(
-    @activity.render_markdown(activity, login="gaato", max_upstream=22).contains(
-      "more",
+  // A cap that falls inside a project moves the whole project out, so no
+  // project is listed on both sides.
+  let cut = @activity.render_markdown(activity, login="gaato", max_upstream=17)
+  assert_true(cut.contains("<summary>…and 7 more</summary>"))
+  assert_true(
+    cut.contains("<summary>…and 7 more</summary>\n\n- [openSUSE/connect2]"),
+  )
+  assert_eq(cut.split("[openSUSE/connect2]").count(), 2)
+  // The first project is shown even when it alone exceeds the cap.
+  let tiny = @activity.render_markdown(activity, login="gaato", max_upstream=1)
+  assert_true(tiny.contains("[#15](https://github.com/openSUSE/opi/pull/15)"))
+  assert_true(tiny.contains("<summary>…and 7 more</summary>"))
+  // The saved activity still holds every PR, so the cap can change without
+  // fetching again.
+  let all = @activity.render_markdown(activity, login="gaato", max_upstream=22)
+  assert_true(all.contains("/pull/22)"))
+  assert_false(all.contains("<details>"))
+}
+
+///|
+test "upstream PRs are grouped by project in order of their newest PR" {
+  let core = { ..upstream_pr(1), owner: "moonbitlang", repo: "core", }
+  let markdown = @activity.render_markdown(
+    upstream_activity([
+      {
+        ..core,
+        reference: "moonbitlang/core#3",
+        url: "https://github.com/moonbitlang/core/pull/3",
+        date: "2026-09-23",
+      },
+      upstream_pr(2, date="2026-09-22"),
+      {
+        ..core,
+        reference: "moonbitlang/core#1",
+        url: "https://github.com/moonbitlang/core/pull/1",
+        title: "Fix `a` <b> & [c]",
+        merged: false,
+        date: "2026-01-01",
+      },
+      {
+        ..core,
+        reference: "pyside/pyside-setup~7",
+        url: "https://codereview.qt-project.org/c/pyside/pyside-setup/+/7",
+        date: "2025-12-31",
+      },
+      {
+        ..core,
+        reference: "plasma/sub/project!5",
+        url: "https://invent.kde.org/plasma/sub/project/-/merge_requests/5",
+        date: "2025-12-30",
+      },
+    ]),
+    login="gaato",
+  )
+  assert_true(
+    markdown.contains(
+      "currently 🟣 merged or 🟢 open.\n\n- [moonbitlang/core](https://github.com/moonbitlang/core)\n  - 🟣 2026-09-23 · [#3](https://github.com/moonbitlang/core/pull/3) — PR 1\n  - 🟢 2026-01-01 · [#1](https://github.com/moonbitlang/core/pull/1) — Fix \\`a\\` \\<b\\> & \\[c\\]\n- [openSUSE/opi](https://github.com/openSUSE/opi)\n  - 🟣 2026-09-22 · [#2](https://github.com/openSUSE/opi/pull/2) — PR 2\n- [pyside/pyside-setup](https://codereview.qt-project.org/q/project:pyside/pyside-setup)\n  - 🟣 2025-12-31 · [\\~7](https://codereview.qt-project.org/c/pyside/pyside-setup/+/7) — PR 1\n- [plasma/sub/project](https://invent.kde.org/plasma/sub/project)\n  - 🟣 2025-12-30 · [\\!5](https://invent.kde.org/plasma/sub/project/-/merge_requests/5) — PR 1\n\n### Packaging",
+    ),
+  )
+}
+
+///|
+test "titles in the collapsed upstream block are escaped" {
+  let markdown = @activity.render_markdown(
+    upstream_activity([
+      upstream_pr(1),
+      {
+        ..upstream_pr(2),
+        reference: "a/b#2",
+        url: "https://github.com/a/b/pull/2",
+        title: "Use <details> and *stars*",
+      },
+    ]),
+    login="gaato",
+    max_upstream=1,
+  )
+  assert_true(
+    markdown.contains(
+      "<details><summary>…and 1 more</summary>\n\n- [a/b](https://github.com/a/b)\n  - 🟣 2026-09-22 · [#2](https://github.com/a/b/pull/2) — Use \\<details\\> and \\*stars\\*\n\n</details>\n",
     ),
   )
 }
@@ -473,7 +553,7 @@ test "empty activity and invalid README markers" {
   let rendered = @activity.render_markdown(empty, login="gaato")
   assert_true(
     rendered.contains(
-      "### Working on\n\nCommits, last 90 days.\n\n- Nothing yet.",
+      "### Working on\n\nCommits, last 90 days.\n\nNothing yet.\n",
     ),
   )
   assert_true(
@@ -751,9 +831,11 @@ test "KDE merge requests become upstream entries" {
     upstream_activity(prs),
     login="gaato",
   )
+  // These fixture URLs do not have GitLab's `/-/merge_requests/` shape, so the
+  // project heading falls back to plain text.
   assert_true(
     markdown.contains(
-      "- 🟣 2026-02-02 · [frameworks/kholidays\\!147](https://invent.kde.org/frameworks/kholidays!147) — MR 147\n",
+      "- frameworks/kholidays\n  - 🟣 2026-02-02 · [\\!147](https://invent.kde.org/frameworks/kholidays!147) — MR 147\n",
     ),
   )
 }
@@ -836,7 +918,7 @@ test "Gerrit changes become upstream entries" {
   )
   assert_true(
     markdown.contains(
-      "- 🟣 2026-10-13 · [pyside/pyside-setup\\~779831](https://codereview.qt-project.org/c/pyside/pyside-setup/+/779831) — Change 779831\n",
+      "- [pyside/pyside-setup](https://codereview.qt-project.org/q/project:pyside/pyside-setup)\n  - 🟣 2026-10-13 · [\\~779831](https://codereview.qt-project.org/c/pyside/pyside-setup/+/779831) — Change 779831\n",
     ),
   )
 }
