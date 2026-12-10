@@ -48,7 +48,7 @@ pub fn posts_from(Array[Post], String) -> Array[Post]
 
 pub let pull_requests_query : String
 
-pub fn render_markdown(Activity, login~ : String, max_upstream? : Int32, max_packages? : Int32) -> String
+pub fn render_markdown(Activity, login~ : String, max_projects? : Int32, prs_per_project? : Int32, max_packages? : Int32) -> String
 
 pub fn sort_advisories(Array[Advisory]) -> Array[Advisory]
 
@@ -56,7 +56,7 @@ pub fn sort_upstream(Array[UpstreamPullRequest]) -> Array[UpstreamPullRequest]
 
 pub fn unescape_xml(String) -> String
 
-pub fn update_readme(String, Activity, login~ : String, max_upstream? : Int32, max_packages? : Int32) -> String raise
+pub fn update_readme(String, Activity, login~ : String, max_projects? : Int32, prs_per_project? : Int32, max_packages? : Int32) -> String raise
 
 pub fn upstream_from(Array[UpstreamPullRequest], String) -> Array[UpstreamPullRequest]
 

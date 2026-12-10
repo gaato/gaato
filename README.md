@@ -25,11 +25,7 @@ PRs, merge requests and Gerrit changes created in the last 365 days, currently �
 - [moonbitlang/core](https://github.com/moonbitlang/core)
   - 🟣 2026-11-13 · [#4840](https://github.com/moonbitlang/core/pull/4840) — fix(archive/zip): read classic archives with exactly 65535 entries
   - 🟣 2026-11-13 · [#4839](https://github.com/moonbitlang/core/pull/4839) — fix(builtin): fall back to Math.random when the JS hash seed is refused
-  - 🟣 2026-11-12 · [#4835](https://github.com/moonbitlang/core/pull/4835) — fix(async/tls): raise the transport error instead of spinning on WANT\_WRITE
-  - 🟣 2026-10-23 · [#4450](https://github.com/moonbitlang/core/pull/4450) — fix(math): return x from tanh for \|x\| \< 2^-28
-  - 🟣 2026-10-23 · [#4449](https://github.com/moonbitlang/core/pull/4449) — fix(math): restore pi\_lo in atan2f for x \< 0
-  - 🟣 2026-10-23 · [#4448](https://github.com/moonbitlang/core/pull/4448) — fix(math): clear the low bits of df in acosf
-  - 🟣 2026-10-22 · [#4447](https://github.com/moonbitlang/core/pull/4447) — fix(math): restore the fdlibm correction term in pow
+  - <details><summary>5 more</summary><ul><li>🟣 2026-11-12 · <a href="https://github.com/moonbitlang/core/pull/4835">#4835</a> — fix(async/tls): raise the transport error instead of spinning on WANT_WRITE</li><li>🟣 2026-10-23 · <a href="https://github.com/moonbitlang/core/pull/4450">#4450</a> — fix(math): return x from tanh for |x| &lt; 2^-28</li><li>🟣 2026-10-23 · <a href="https://github.com/moonbitlang/core/pull/4449">#4449</a> — fix(math): restore pi_lo in atan2f for x &lt; 0</li><li>🟣 2026-10-23 · <a href="https://github.com/moonbitlang/core/pull/4448">#4448</a> — fix(math): clear the low bits of df in acosf</li><li>🟣 2026-10-22 · <a href="https://github.com/moonbitlang/core/pull/4447">#4447</a> — fix(math): restore the fdlibm correction term in pow</li></ul></details>
 - [pyside/pyside-setup](https://codereview.qt-project.org/q/project:pyside/pyside-setup)
   - 🟣 2026-10-22 · [\~782975](https://codereview.qt-project.org/c/pyside/pyside-setup/+/782975) — metaobjectdump: Fix crash on relative imports without a module name
   - 🟣 2026-10-13 · [\~779831](https://codereview.qt-project.org/c/pyside/pyside-setup/+/779831) — PySide6: Add missing EglFsKmsGbmSupport library to the QtGui wheel files
@@ -38,18 +34,11 @@ PRs, merge requests and Gerrit changes created in the last 365 days, currently �
 - [moonbitlang/async](https://github.com/moonbitlang/async)
   - 🟣 2026-10-22 · [#678](https://github.com/moonbitlang/async/pull/678) — Ignore malformed Set-Cookie lines and Max-Age values
   - 🟣 2026-10-22 · [#677](https://github.com/moonbitlang/async/pull/677) — Connect to IPv6 address literals in HTTP URLs
-  - 🟣 2026-09-24 · [#636](https://github.com/moonbitlang/async/pull/636) — Only wake suspended coroutines
-  - 🟣 2026-09-21 · [#628](https://github.com/moonbitlang/async/pull/628) — Make recursive mkdir succeed on an existing directory
-  - 🟣 2026-08-27 · [#579](https://github.com/moonbitlang/async/pull/579) — Handle pre-aborted signals in Promise::from\_async
-  - 🟣 2026-08-27 · [#578](https://github.com/moonbitlang/async/pull/578) — Fix empty JavaScript HTTP response bodies
-  - 🟣 2026-07-15 · [#500](https://github.com/moonbitlang/async/pull/500) — fix(js): keep scheduling rounds after Promise::from\_async
+  - <details><summary>5 more</summary><ul><li>🟣 2026-09-24 · <a href="https://github.com/moonbitlang/async/pull/636">#636</a> — Only wake suspended coroutines</li><li>🟣 2026-09-21 · <a href="https://github.com/moonbitlang/async/pull/628">#628</a> — Make recursive mkdir succeed on an existing directory</li><li>🟣 2026-08-27 · <a href="https://github.com/moonbitlang/async/pull/579">#579</a> — Handle pre-aborted signals in Promise::from_async</li><li>🟣 2026-08-27 · <a href="https://github.com/moonbitlang/async/pull/578">#578</a> — Fix empty JavaScript HTTP response bodies</li><li>🟣 2026-07-15 · <a href="https://github.com/moonbitlang/async/pull/500">#500</a> — fix(js): keep scheduling rounds after Promise::from_async</li></ul></details>
 - [systemd/systemd](https://github.com/systemd/systemd)
   - 🟣 2026-09-18 · [#43791](https://github.com/systemd/systemd/pull/43791) — boot: measure Type #1 DeviceTrees into PCR 12
 - [moonbitlang/moon](https://github.com/moonbitlang/moon)
   - 🟣 2026-09-18 · [#2235](https://github.com/moonbitlang/moon/pull/2235) — fix(mooncake): prevent registry index pulls from hanging on large Git output
-
-<details><summary>…and 8 more</summary>
-
 - [repology/repology-rules](https://github.com/repology/repology-rules)
   - 🟣 2026-09-06 · [#1235](https://github.com/repology/repology-rules/pull/1235) — karukan: merge
 - [togatoga/karukan](https://github.com/togatoga/karukan)
@@ -65,8 +54,6 @@ PRs, merge requests and Gerrit changes created in the last 365 days, currently �
 - [frameworks/kholidays](https://invent.kde.org/frameworks/kholidays)
   - 🟣 2026-02-02 · [\!147](https://invent.kde.org/frameworks/kholidays/-/merge_requests/147) — Update Japanese holidays for 2027
   - 🟣 2025-12-29 · [\!142](https://invent.kde.org/frameworks/kholidays/-/merge_requests/142) — Update Japanese holidays for 2024-2026
-
-</details>
 
 ### Security
 

@@ -45,6 +45,25 @@ fn markdown_link(label : String, url : String) -> String {
 }
 
 ///|
+/// Escapes text for HTML element content and double-quoted attribute values.
+/// Markdown is not parsed inside an HTML block, so this, not `markdown_text`,
+/// applies there.
+fn html_text(value : String) -> String {
+  let sb = StringBuilder()
+  for c in value {
+    match c {
+      '&' => sb.write_string("&amp;")
+      '<' => sb.write_string("&lt;")
+      '>' => sb.write_string("&gt;")
+      '"' => sb.write_string("&quot;")
+      '\n' | '\r' | '\t' => sb.write_char(' ')
+      _ => sb.write_char(c)
+    }
+  }
+  sb.to_string()
+}
+
+///|
 fn github_link(label : String, path : String) -> String {
   markdown_link(label, "https://github.com/\{path}")
 }
@@ -138,10 +157,13 @@ fn group_upstream(prs : Array[UpstreamPullRequest]) -> Array[UpstreamProject] {
 }
 
 ///|
-/// A project heading followed by one nested line per PR.
+/// A project heading followed by one nested line per PR. Only the newest
+/// `per_project` PRs get a line, so a project that takes many PRs does not
+/// crowd out the rest; its older ones fold into a last line.
 fn render_upstream_projects(
   sb : StringBuilder,
   projects : ArrayView[UpstreamProject],
+  per_project~ : Int32,
 ) -> Unit {
   for project in projects {
     let heading = match project.url {
@@ -149,11 +171,26 @@ fn render_upstream_projects(
       None => markdown_text(project.name)
     }
     sb <+ "- \{heading}\n"
-    for pr in project.prs {
+    let shown = project.prs.length().min(per_project)
+    for pr in project.prs[:shown] {
       let state = if pr.merged { merged_marker } else { open_marker }
       let (_, number) = split_reference(pr.reference)
       sb <+
         "  - \{state} \{markdown_text(pr.date)} · \{markdown_link(number, pr.url)} — \{markdown_text(pr.title)}\n"
+    }
+    let rest = project.prs[shown:]
+    if rest.length() > 0 {
+      // Written as HTML on one line: Markdown inside the block would need
+      // blank lines, which make the list loose and space this project's lines
+      // apart from every other project's.
+      sb <+ "  - <details><summary>\{rest.length()} more</summary><ul>"
+      for pr in rest {
+        let state = if pr.merged { merged_marker } else { open_marker }
+        let (_, number) = split_reference(pr.reference)
+        sb <+
+          "<li>\{state} \{html_text(pr.date)} · <a href=\"\{html_text(pr.url)}\">\{html_text(number)}</a> — \{html_text(pr.title)}</li>"
+      }
+      sb <+ "</ul></details>\n"
     }
   }
 }
@@ -247,15 +284,16 @@ fn render_package(sb : StringBuilder, group : PackageSubmissions) -> Unit {
 
 ///|
 /// Renders the recent activity section as Markdown for the profile README.
-/// `max_upstream` caps the upstream PRs shown up front, cut at whole projects
-/// so no project is split; the rest stay reachable in a collapsed block.
-/// `max_packages` caps the package list, and the rest is summarised in one
-/// trailing line. Either way the saved JSON can hold more than the README
-/// shows.
+/// Upstream PRs are grouped by project: `prs_per_project` caps the lines each
+/// project shows and `max_projects` the projects listed, and what is past
+/// either cap stays reachable in a collapsed block. `max_packages` caps the
+/// package list, and the rest is summarised in one trailing line. Either way
+/// the saved JSON can hold more than the README shows.
 pub fn render_markdown(
   activity : Activity,
   login~ : String,
-  max_upstream~ : Int32 = 20,
+  max_projects~ : Int32 = 20,
+  prs_per_project~ : Int32 = 2,
   max_packages~ : Int32 = 10,
 ) -> String {
   let sb = StringBuilder()
@@ -267,22 +305,15 @@ pub fn render_markdown(
     sb <+ "- Nothing yet.\n"
   }
   let projects = group_upstream(activity.upstream)
-  // The first project is shown even when it alone exceeds the cap, so the
-  // section never opens with nothing but a collapsed block.
-  let mut shown = 0
-  let mut split = 0
-  while split < projects.length() &&
-        (split == 0 || shown + projects[split].prs.length() <= max_upstream) {
-    shown = shown + projects[split].prs.length()
-    split = split + 1
-  }
-  render_upstream_projects(sb, projects[:split])
-  let hidden = activity.upstream.length() - shown
+  let split = projects.length().min(max_projects)
+  render_upstream_projects(sb, projects[:split], per_project=prs_per_project)
+  let hidden = projects.length() - split
   if hidden > 0 {
     // Blank lines around the list make GitHub parse it as Markdown inside the
     // HTML block, so the usual escaping still applies to it.
-    sb <+ "\n<details><summary>…and \{hidden} more</summary>\n\n"
-    render_upstream_projects(sb, projects[split:])
+    let unit = if hidden == 1 { "project" } else { "projects" }
+    sb <+ "\n<details><summary>…and \{hidden} more \{unit}</summary>\n\n"
+    render_upstream_projects(sb, projects[split:], per_project=prs_per_project)
     sb <+ "\n</details>\n"
   }
   // Only listed advisories are fetched, so an empty list means none are
@@ -356,7 +387,8 @@ pub fn update_readme(
   readme : String,
   activity : Activity,
   login~ : String,
-  max_upstream~ : Int32 = 20,
+  max_projects~ : Int32 = 20,
+  prs_per_project~ : Int32 = 2,
   max_packages~ : Int32 = 10,
 ) -> String raise {
   guard readme.find(activity_start) is Some(start) else {
@@ -375,7 +407,13 @@ pub fn update_readme(
   }
   readme[:content_start].to_owned() +
   "\n\n" +
-  render_markdown(activity, login~, max_upstream~, max_packages~) +
+  render_markdown(
+    activity,
+    login~,
+    max_projects~,
+    prs_per_project~,
+    max_packages~,
+  ) +
   "\n" +
   readme[end:].to_owned()
 }
