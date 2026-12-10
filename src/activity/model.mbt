@@ -39,6 +39,22 @@ pub(all) struct SubmitRequest {
 }
 
 ///|
+/// A published repository security advisory that credits the profile owner.
+/// Advisories for ecosystems GitHub does not curate, or ones it has not
+/// reviewed yet, exist only on the repository, so they are looked up there.
+#derive(ToJson, FromJson)
+pub(all) struct Advisory {
+  owner : String
+  repo : String
+  ghsa_id : String
+  summary : String
+  /// `low`, `medium`, `high`, `critical`, or empty when the advisory has none.
+  severity : String
+  url : String
+  date : String
+}
+
+///|
 /// A published article.
 #derive(ToJson, FromJson)
 pub(all) struct Post {
@@ -59,6 +75,7 @@ pub(all) struct Activity {
   repos : Array[Repo]
   upstream : Array[UpstreamPullRequest]
   packaging : Array[SubmitRequest]
+  advisories : Array[Advisory]
   posts : Array[Post]
 }
 
@@ -79,6 +96,12 @@ pub extend SubmitRequest with ToJson::{to_json}
 
 ///|
 pub extend SubmitRequest with @json.FromJson::{from_json}
+
+///|
+pub extend Advisory with ToJson::{to_json}
+
+///|
+pub extend Advisory with @json.FromJson::{from_json}
 
 ///|
 pub extend Post with ToJson::{to_json}

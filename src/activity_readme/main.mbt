@@ -26,6 +26,15 @@ let gitlab_instances : Array[String] = [
 let gerrit_instances : Array[String] = ["https://codereview.qt-project.org"]
 
 ///|
+/// Repository security advisories that credit `login`, as (`owner/repo`, GHSA
+/// ID). GitHub has no search for advisories by credit, and the global Advisory
+/// Database leaves out repository advisories it has not reviewed, so each one
+/// is listed here and read from its repository.
+let advisories : Array[(String, String)] = [
+  ("modoboa/modoboa", "GHSA-ff32-fcp5-2g3w"),
+]
+
+///|
 let obs_api_url : String = "https://api.opensuse.org"
 
 ///|
@@ -158,6 +167,38 @@ async fn fetch_submit_requests(
 }
 
 ///|
+async fn fetch_advisory(
+  gh : @github.GitHub,
+  name : String,
+  ghsa_id : String,
+) -> Array[@activity.Advisory] {
+  guard name.find("/") is Some(slash) else {
+    fail("advisory repository must be owner/repo: \{name}")
+  }
+  let owner = name[:slash].to_owned()
+  let repo = name[slash + 1:].to_owned()
+  let reply = match
+    gh.send(
+      @gen.security_advisories_get_repository_advisory_request(
+        owner, repo, ghsa_id,
+      ),
+    ) {
+    Ok(reply) => reply
+    Err(Http(error)) => fail("GitHub HTTP \{error.head().status}")
+    Err(GraphqlFailure(_, message~, ..)) => fail(message)
+    Err(Validation(message)) => fail(message)
+  }
+  [
+    @activity.parse_repository_advisory(
+      @json.parse(@utf8.decode_lossy(reply.body)),
+      owner~,
+      repo~,
+      login~,
+    ),
+  ]
+}
+
+///|
 async fn fetch_feed(client : @client.Client, url : String) -> String {
   fetch_text(client, url)
 }
@@ -192,6 +233,7 @@ async fn load_previous() -> @activity.Activity {
         repos: [],
         upstream: [],
         packaging: [],
+        advisories: [],
         posts: [],
       }
   }
@@ -254,6 +296,17 @@ async fn build_activity() -> @activity.Activity {
   let packaging = fetch_or_keep("OBS", previous.packaging, () => {
     fetch_submit_requests(obs, now)
   })
+  let found : Array[@activity.Advisory] = []
+  for entry in advisories {
+    let (name, ghsa_id) = entry
+    found.append(
+      fetch_or_keep(
+        ghsa_id,
+        @activity.advisories_from(previous.advisories, ghsa_id),
+        () => fetch_advisory(gh, name, ghsa_id),
+      ),
+    )
+  }
   let lists = []
   for feed in feeds {
     let (source, url) = feed
@@ -270,6 +323,7 @@ async fn build_activity() -> @activity.Activity {
     repos,
     upstream: @activity.sort_upstream(upstream),
     packaging,
+    advisories: @activity.sort_advisories(found),
     posts: @activity.latest_posts(lists, limit=3),
   }
 }

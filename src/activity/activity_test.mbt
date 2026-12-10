@@ -338,6 +338,7 @@ test "render Markdown activity and preserve README outside its markers" {
       },
     ],
     packaging: [],
+    advisories: [],
     posts: [
       {
         title: "Ctrl & the [mouse] <2>\nnext",
@@ -405,6 +406,7 @@ fn upstream_activity(
     repos: [],
     upstream: prs,
     packaging: [],
+    advisories: [],
     posts: [],
   }
 }
@@ -465,6 +467,7 @@ test "empty activity and invalid README markers" {
     repos: [],
     upstream: [],
     packaging: [],
+    advisories: [],
     posts: [],
   }
   let rendered = @activity.render_markdown(empty, login="gaato")
@@ -483,6 +486,7 @@ test "empty activity and invalid README markers" {
     rendered.contains("in review.\n\n- Nothing yet.\n\n### Working on"),
   )
   assert_true(rendered.contains("### Writing\n\n- Nothing yet."))
+  assert_false(rendered.contains("### Security"))
   for
     invalid in [
       "no markers", "<!-- activity:start -->\nmissing end", "<!-- activity:end --><!-- activity:start -->",
@@ -894,4 +898,102 @@ fn pr(url : String) -> @activity.UpstreamPullRequest {
     merged: true,
     date: "2026-11-01",
   }
+}
+
+///|
+let sample_advisory : Json = {
+  "ghsa_id": "GHSA-ff32-fcp5-2g3w",
+  "cve_id": null,
+  "html_url": "https://github.com/modoboa/modoboa/security/advisories/GHSA-ff32-fcp5-2g3w",
+  "summary": "Cross-tenant mail disruption via domain alias name collision",
+  "severity": "medium",
+  "state": "published",
+  "published_at": "2026-10-31T08:55:09Z",
+  "credits": [{ "login": "gaato", "type": "finder" }],
+}
+
+///|
+test "a repository advisory crediting the owner is parsed" {
+  json_inspect(
+    @activity.parse_repository_advisory(
+      sample_advisory,
+      owner="modoboa",
+      repo="modoboa",
+      login="gaato",
+    ),
+    content={
+      "owner": "modoboa",
+      "repo": "modoboa",
+      "ghsa_id": "GHSA-ff32-fcp5-2g3w",
+      "summary": "Cross-tenant mail disruption via domain alias name collision",
+      "severity": "medium",
+      "url": "https://github.com/modoboa/modoboa/security/advisories/GHSA-ff32-fcp5-2g3w",
+      "date": "2026-10-31",
+    },
+  )
+}
+
+///|
+test "an advisory that is unpublished or credits someone else is rejected" {
+  guard sample_advisory is Object(fields) else { fail("not an object") }
+  let draft = fields.copy()
+  draft["state"] = "draft"
+  draft["published_at"] = Json::null()
+  let other = fields.copy()
+  other["credits"] = [{ "login": "someone", "type": "finder" }]
+  for
+    pair in [
+      (Json::object(draft), "is not published"),
+      (Json::object(other), "does not credit gaato"),
+    ] {
+    let (data, message) = pair
+    try
+      @activity.parse_repository_advisory(
+        data,
+        owner="modoboa",
+        repo="modoboa",
+        login="gaato",
+      )
+    catch {
+      err => assert_true(err.to_string().contains(message))
+    } noraise {
+      _ => fail("expected to fail")
+    }
+  }
+}
+
+///|
+test "advisories render newest first under Security" {
+  let advisory : @activity.Advisory = {
+    owner: "modoboa",
+    repo: "modoboa",
+    ghsa_id: "GHSA-ff32-fcp5-2g3w",
+    summary: "Cross-tenant <mail> disruption",
+    severity: "medium",
+    url: "https://github.com/modoboa/modoboa/security/advisories/GHSA-ff32-fcp5-2g3w",
+    date: "2026-10-31",
+  }
+  let older = {
+    ..advisory,
+    ghsa_id: "GHSA-aaaa-bbbb-cccc",
+    severity: "",
+    date: "2026-01-02",
+  }
+  let activity = {
+    ..upstream_activity([]),
+    advisories: @activity.sort_advisories([older, advisory]),
+  }
+  let markdown = @activity.render_markdown(activity, login="gaato")
+  assert_true(
+    markdown.contains(
+      "### Security\n\nVulnerabilities I found in upstream projects, published as GitHub security advisories.\n\n- 2026-10-31 · [modoboa/modoboa GHSA-ff32-fcp5-2g3w](https://github.com/modoboa/modoboa/security/advisories/GHSA-ff32-fcp5-2g3w) — Cross-tenant \\<mail\\> disruption (medium)\n- 2026-01-02 · [modoboa/modoboa GHSA-aaaa-bbbb-cccc]",
+    ),
+  )
+  assert_true(markdown.contains("\\<mail\\> disruption\n\n### Packaging"))
+  json_inspect(
+    @activity.advisories_from([older, advisory], "GHSA-ff32-fcp5-2g3w").map(a => {
+      a.date
+    }),
+    content=["2026-10-31"],
+  )
 }

@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn advisories_from(Array[Advisory], String) -> Array[Advisory]
+
 pub let contributions_query : String
 
 pub fn gerrit_changes_path(String, from~ : String, start~ : Int32) -> String
@@ -34,6 +36,8 @@ pub fn parse_pull_request_page(@json.Json, from~ : String, login~ : String) -> (
 
 pub fn parse_repositories(@json.Json, max_repos? : Int32) -> Array[Repo] raise
 
+pub fn parse_repository_advisory(@json.Json, owner~ : String, repo~ : String, login~ : String) -> Advisory raise
+
 pub fn parse_rfc2822(StringView) -> Int64?
 
 pub fn parse_rss(String, source~ : String) -> Array[Post]
@@ -45,6 +49,8 @@ pub fn posts_from(Array[Post], String) -> Array[Post]
 pub let pull_requests_query : String
 
 pub fn render_markdown(Activity, login~ : String, max_upstream? : Int32, max_packages? : Int32) -> String
+
+pub fn sort_advisories(Array[Advisory]) -> Array[Advisory]
 
 pub fn sort_upstream(Array[UpstreamPullRequest]) -> Array[UpstreamPullRequest]
 
@@ -71,10 +77,24 @@ pub(all) struct Activity {
   repos : Array[Repo]
   upstream : Array[UpstreamPullRequest]
   packaging : Array[SubmitRequest]
+  advisories : Array[Advisory]
   posts : Array[Post]
 }
 pub fn Activity::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Activity::to_json(Self) -> @json.Json
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Advisory {
+  owner : String
+  repo : String
+  ghsa_id : String
+  summary : String
+  severity : String
+  url : String
+  date : String
+}
+pub fn Advisory::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn Advisory::to_json(Self) -> @json.Json
 
 #derive(@json.FromJson, @json.ToJson)
 pub(all) struct Post {

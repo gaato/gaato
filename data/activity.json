@@ -428,6 +428,17 @@
       "date": "2026-11-12"
     }
   ],
+  "advisories": [
+    {
+      "owner": "modoboa",
+      "repo": "modoboa",
+      "ghsa_id": "GHSA-ff32-fcp5-2g3w",
+      "summary": "Cross-tenant mail disruption via domain alias name collision",
+      "severity": "medium",
+      "url": "https://github.com/modoboa/modoboa/security/advisories/GHSA-ff32-fcp5-2g3w",
+      "date": "2026-10-31"
+    }
+  ],
   "posts": [
     {
       "title": "ARM ボードの UEFI ブートで Device Tree はどう渡されるか",

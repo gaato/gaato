@@ -1,5 +1,6 @@
 import {
   "gaato/github",
+  "gaato/github/gen",
   "gaato/mttp_core" @http,
   "gaato/mttp_core/rt",
   "gaato/mttp/backend",

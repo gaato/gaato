@@ -28,3 +28,12 @@ pub fn warning_command(source : String, reason : String) -> String {
     .replace(old="\n", new="%0A")
   "::warning title=\{source} unavailable::\{source} could not be fetched; keeping the previous entries. \{escaped}"
 }
+
+///|
+/// The saved entry for one advisory, told apart by its GHSA ID.
+pub fn advisories_from(
+  previous : Array[Advisory],
+  ghsa_id : String,
+) -> Array[Advisory] {
+  previous.filter(advisory => advisory.ghsa_id == ghsa_id)
+}

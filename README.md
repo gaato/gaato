@@ -42,6 +42,12 @@ PRs, merge requests and Gerrit changes created in the last 365 days, currently �
 - 🟣 2026-08-29 · [openSUSE/opi#223](https://github.com/openSUSE/opi/pull/223) — Add ChatGPT desktop app plugin
 - …and 8 more
 
+### Security
+
+Vulnerabilities I found in upstream projects, published as GitHub security advisories.
+
+- 2026-10-31 · [modoboa/modoboa GHSA-ff32-fcp5-2g3w](https://github.com/modoboa/modoboa/security/advisories/GHSA-ff32-fcp5-2g3w) — Cross-tenant mail disruption via domain alias name collision (medium)
+
 ### Packaging
 
 openSUSE packages submitted through [OBS](https://build.opensuse.org) in the last 365 days, currently 🟣 accepted or 🟢 in review.

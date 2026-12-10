@@ -182,6 +182,22 @@ pub fn render_markdown(
   if hidden > 0 {
     sb <+ "- …and \{hidden} more\n"
   }
+  // Only listed advisories are fetched, so an empty list means none are
+  // configured yet and the heading would say nothing.
+  if activity.advisories.length() > 0 {
+    sb <+ "\n### Security\n\n"
+    sb <+
+      "Vulnerabilities I found in upstream projects, published as GitHub security advisories.\n\n"
+    for advisory in activity.advisories {
+      let label = "\{advisory.owner}/\{advisory.repo} \{advisory.ghsa_id}"
+      sb <+
+        "- \{markdown_text(advisory.date)} · \{markdown_link(label, advisory.url)} — \{markdown_text(advisory.summary)}"
+      if advisory.severity != "" {
+        sb <+ " (\{markdown_text(advisory.severity)})"
+      }
+      sb <+ "\n"
+    }
+  }
   sb <+ "\n### Packaging\n\n"
   sb <+
     "openSUSE packages submitted through [OBS](\{obs_web_url}) in the last \{activity.upstream_days} days, currently \{merged_marker} accepted or \{open_marker} in review.\n\n"
