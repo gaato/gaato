@@ -1,23 +1,23 @@
 {
-  "generated_on": "2026-12-16",
+  "generated_on": "2026-12-17",
   "repo_days": 90,
   "upstream_days": 365,
   "repos": [
     {
       "name": "gaato/mttp",
-      "commits": 529,
+      "commits": 537,
       "language": "MoonBit",
       "color": "#b92381"
     },
     {
       "name": "gaato/discord.mbt",
-      "commits": 427,
+      "commits": 435,
       "language": "MoonBit",
       "color": "#b92381"
     },
     {
       "name": "gaato/moonbit-sdks",
-      "commits": 237,
+      "commits": 238,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -35,7 +35,7 @@
     },
     {
       "name": "gaato/moonrun-js",
-      "commits": 55,
+      "commits": 60,
       "language": "TypeScript",
       "color": "#3178c6"
     },
@@ -53,7 +53,7 @@
     },
     {
       "name": "gaato/nekosama",
-      "commits": 45,
+      "commits": 46,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -65,6 +65,16 @@
     }
   ],
   "upstream": [
+    {
+      "owner": "google",
+      "repo": "brotli",
+      "number": 1663,
+      "reference": "google/brotli#1663",
+      "title": "Prevent encoder allocation failures from terminating Python",
+      "url": "https://github.com/google/brotli/pull/1663",
+      "merged": false,
+      "date": "2026-12-16"
+    },
     {
       "owner": "openSUSE",
       "repo": "connect2",
