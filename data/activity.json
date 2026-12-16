@@ -5,7 +5,7 @@
   "repos": [
     {
       "name": "gaato/mttp",
-      "commits": 519,
+      "commits": 529,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -23,7 +23,7 @@
     },
     {
       "name": "gaato/codecs.mbt",
-      "commits": 192,
+      "commits": 194,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -40,26 +40,26 @@
       "color": "#3178c6"
     },
     {
-      "name": "gaato/requesto.mbt",
-      "commits": 51,
-      "language": "MoonBit",
-      "color": "#b92381"
-    },
-    {
       "name": "gaato/mooncakes-graph",
-      "commits": 51,
+      "commits": 54,
       "language": "MoonBit",
       "color": "#b92381"
     },
     {
-      "name": "gaato/gaato.net",
-      "commits": 47,
-      "language": "TypeScript",
-      "color": "#3178c6"
+      "name": "gaato/requesto.mbt",
+      "commits": 52,
+      "language": "MoonBit",
+      "color": "#b92381"
     },
     {
       "name": "gaato/nekosama",
       "commits": 45,
+      "language": "MoonBit",
+      "color": "#b92381"
+    },
+    {
+      "name": "gaato/gaato",
+      "commits": 44,
       "language": "MoonBit",
       "color": "#b92381"
     }

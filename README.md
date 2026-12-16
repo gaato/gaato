@@ -74,7 +74,7 @@ openSUSE packages submitted through [OBS](https://build.opensuse.org) in the las
 
 Commits, last 90 days.
 
-[mttp](https://github.com/gaato/mttp) 519 · [discord.mbt](https://github.com/gaato/discord.mbt) 427 · [moonbit-sdks](https://github.com/gaato/moonbit-sdks) 237 · [codecs.mbt](https://github.com/gaato/codecs.mbt) 192 · [pyevp](https://github.com/gaato/pyevp) 163 · [moonrun-js](https://github.com/gaato/moonrun-js) 55 · [requesto.mbt](https://github.com/gaato/requesto.mbt) 51 · [mooncakes-graph](https://github.com/gaato/mooncakes-graph) 51 · [gaato.net](https://github.com/gaato/gaato.net) 47 · [nekosama](https://github.com/gaato/nekosama) 45
+[mttp](https://github.com/gaato/mttp) 529 · [discord.mbt](https://github.com/gaato/discord.mbt) 427 · [moonbit-sdks](https://github.com/gaato/moonbit-sdks) 237 · [codecs.mbt](https://github.com/gaato/codecs.mbt) 194 · [pyevp](https://github.com/gaato/pyevp) 163 · [moonrun-js](https://github.com/gaato/moonrun-js) 55 · [mooncakes-graph](https://github.com/gaato/mooncakes-graph) 54 · [requesto.mbt](https://github.com/gaato/requesto.mbt) 52 · [nekosama](https://github.com/gaato/nekosama) 45 · [gaato](https://github.com/gaato/gaato) 44
 
 ### Writing
 
