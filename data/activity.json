@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-23",
+  "generated_on": "2026-12-24",
   "repo_days": 90,
   "upstream_days": 365,
   "repos": [
@@ -11,7 +11,7 @@
     },
     {
       "name": "gaato/discord.mbt",
-      "commits": 384,
+      "commits": 361,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -23,7 +23,7 @@
     },
     {
       "name": "gaato/moonbit-sdks",
-      "commits": 193,
+      "commits": 185,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -52,16 +52,16 @@
       "color": "#b92381"
     },
     {
-      "name": "gaato/gaato",
-      "commits": 42,
-      "language": "MoonBit",
-      "color": "#b92381"
-    },
-    {
       "name": "gaato/kbbi.mbt",
       "commits": 41,
       "language": "MoonBit",
       "color": "#b92381"
+    },
+    {
+      "name": "gaato/offkai-manager",
+      "commits": 36,
+      "language": "TypeScript",
+      "color": "#3178c6"
     }
   ],
   "upstream": [

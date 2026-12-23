@@ -76,7 +76,7 @@ openSUSE packages submitted through [OBS](https://build.opensuse.org) in the las
 
 Commits, last 90 days.
 
-[mttp](https://github.com/gaato/mttp) 537 · [discord.mbt](https://github.com/gaato/discord.mbt) 384 · [codecs.mbt](https://github.com/gaato/codecs.mbt) 194 · [moonbit-sdks](https://github.com/gaato/moonbit-sdks) 193 · [pyevp](https://github.com/gaato/pyevp) 163 · [moonrun-js](https://github.com/gaato/moonrun-js) 60 · [mooncakes-graph](https://github.com/gaato/mooncakes-graph) 54 · [requesto.mbt](https://github.com/gaato/requesto.mbt) 52 · [gaato](https://github.com/gaato/gaato) 42 · [kbbi.mbt](https://github.com/gaato/kbbi.mbt) 41
+[mttp](https://github.com/gaato/mttp) 537 · [discord.mbt](https://github.com/gaato/discord.mbt) 361 · [codecs.mbt](https://github.com/gaato/codecs.mbt) 194 · [moonbit-sdks](https://github.com/gaato/moonbit-sdks) 185 · [pyevp](https://github.com/gaato/pyevp) 163 · [moonrun-js](https://github.com/gaato/moonrun-js) 60 · [mooncakes-graph](https://github.com/gaato/mooncakes-graph) 54 · [requesto.mbt](https://github.com/gaato/requesto.mbt) 52 · [kbbi.mbt](https://github.com/gaato/kbbi.mbt) 41 · [offkai-manager](https://github.com/gaato/offkai-manager) 36
 
 ### Writing
 
@@ -84,6 +84,6 @@ Commits, last 90 days.
 - 2026-08-30 · [2019–2020年に作った数学の問題](https://gaato.net/articles/math-problems-2019-2020/) (gaato.net)
 - 2026-07-06 · [Ctrlが押しっぱなしになる犯人はマウスだった](https://gaato.net/articles/stuck-ctrl-was-the-mouse/) (gaato.net)
 
-<sub>Updated 2026-12-23</sub>
+<sub>Updated 2026-12-24</sub>
 
 <!-- activity:end -->
