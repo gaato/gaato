@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-29",
+  "generated_on": "2026-12-30",
   "repo_days": 90,
   "upstream_days": 365,
   "repos": [
@@ -11,7 +11,7 @@
     },
     {
       "name": "gaato/discord.mbt",
-      "commits": 337,
+      "commits": 320,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -23,7 +23,7 @@
     },
     {
       "name": "gaato/moonbit-sdks",
-      "commits": 172,
+      "commits": 167,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -53,7 +53,7 @@
     },
     {
       "name": "gaato/kbbi.mbt",
-      "commits": 41,
+      "commits": 37,
       "language": "MoonBit",
       "color": "#b92381"
     },
@@ -344,16 +344,6 @@
       "url": "https://invent.kde.org/frameworks/kholidays/-/merge_requests/147",
       "merged": true,
       "date": "2026-02-02"
-    },
-    {
-      "owner": "frameworks",
-      "repo": "kholidays",
-      "number": 142,
-      "reference": "frameworks/kholidays!142",
-      "title": "Update Japanese holidays for 2024-2026",
-      "url": "https://invent.kde.org/frameworks/kholidays/-/merge_requests/142",
-      "merged": true,
-      "date": "2025-12-29"
     }
   ],
   "packaging": [

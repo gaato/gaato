@@ -55,7 +55,6 @@ PRs, merge requests and Gerrit changes created in the last 365 days, currently �
   - 🟣 2026-02-19 · [#3237](https://github.com/nim-lang/packages/pull/3237) — Add package dimslash
 - [frameworks/kholidays](https://invent.kde.org/frameworks/kholidays)
   - 🟣 2026-02-02 · [\!147](https://invent.kde.org/frameworks/kholidays/-/merge_requests/147) — Update Japanese holidays for 2027
-  - 🟣 2025-12-29 · [\!142](https://invent.kde.org/frameworks/kholidays/-/merge_requests/142) — Update Japanese holidays for 2024-2026
 
 ### Security
 
@@ -76,7 +75,7 @@ openSUSE packages submitted through [OBS](https://build.opensuse.org) in the las
 
 Commits, last 90 days.
 
-[mttp](https://github.com/gaato/mttp) 546 · [discord.mbt](https://github.com/gaato/discord.mbt) 337 · [codecs.mbt](https://github.com/gaato/codecs.mbt) 194 · [moonbit-sdks](https://github.com/gaato/moonbit-sdks) 172 · [pyevp](https://github.com/gaato/pyevp) 163 · [moonrun-js](https://github.com/gaato/moonrun-js) 60 · [mooncakes-graph](https://github.com/gaato/mooncakes-graph) 54 · [requesto.mbt](https://github.com/gaato/requesto.mbt) 52 · [kbbi.mbt](https://github.com/gaato/kbbi.mbt) 41 · [offkai-manager](https://github.com/gaato/offkai-manager) 36
+[mttp](https://github.com/gaato/mttp) 546 · [discord.mbt](https://github.com/gaato/discord.mbt) 320 · [codecs.mbt](https://github.com/gaato/codecs.mbt) 194 · [moonbit-sdks](https://github.com/gaato/moonbit-sdks) 167 · [pyevp](https://github.com/gaato/pyevp) 163 · [moonrun-js](https://github.com/gaato/moonrun-js) 60 · [mooncakes-graph](https://github.com/gaato/mooncakes-graph) 54 · [requesto.mbt](https://github.com/gaato/requesto.mbt) 52 · [kbbi.mbt](https://github.com/gaato/kbbi.mbt) 37 · [offkai-manager](https://github.com/gaato/offkai-manager) 36
 
 ### Writing
 
@@ -84,6 +83,6 @@ Commits, last 90 days.
 - 2026-08-30 · [2019–2020年に作った数学の問題](https://gaato.net/articles/math-problems-2019-2020/) (gaato.net)
 - 2026-07-06 · [Ctrlが押しっぱなしになる犯人はマウスだった](https://gaato.net/articles/stuck-ctrl-was-the-mouse/) (gaato.net)
 
-<sub>Updated 2026-12-29</sub>
+<sub>Updated 2026-12-30</sub>
 
 <!-- activity:end -->
